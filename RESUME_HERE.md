@@ -19,25 +19,28 @@ If files are not available locally: `git clone <your repo URL>`, open that folde
 | Item | Value |
 |---|---|
 | Start date | 2026-12-03 (this is Day 1). Day 90 = 2027-03-02 |
-| Days completed | **Day 1** |
-| Next step | **Day 2: Filesystem hierarchy.** First 10 minutes: revise Day 1 weak spots (below) |
+| Days completed | **Day 1, Day 2** |
+| Next step | **Day 3: Files and directories** (`ls cp mv rm mkdir touch find`, wildcards, hard vs soft links, `.` and `..`). First 10 minutes: revise weak spots (below) |
 | Roadmap status | Approved by learner ("Start Day 1") |
 | Notes written | `DevOps_Interview_Notes/Linux/Linux_Notes.md` (through Day 1) |
 
 **Day 1 covered:** (1) Linux = kernel, system calls; (2) distros, Debian vs Red Hat family, `apt` vs `dnf`, LTS; (3) the shell, command/option/argument, `$PATH`, exit codes `$?`, case sensitivity.
 **Day 1 result:** all 3 concepts passed; interview round about 7/10.
-**Weak spots to revise on Day 2:**
+**Day 2 covered:** (1) one tree from `/`, absolute vs relative paths, top-level directories; (2) `/etc` (config) vs `/var` (logs, data); (3) everything is a file, `/proc`, `/dev/null`. **Result:** all 3 passed after corrections; interview round about 6.5/10.
+**Weak spots to revise (Days 1-2):**
 - OS vs kernel wording (said "OS runs at user side"; correct = OS is kernel + tools + shell).
 - Case sensitivity (missed the `Docker` vs `docker` trap; typed `$path` instead of `$PATH`).
 - Run commands on separate lines or with `;` (typed `ls /x echo $?` on one line).
 - `$PATH` directories: Linux dirs are `/usr/bin` etc. `/mnt/c/...` entries are Windows folders added by WSL.
 - Exit codes: `0` success, non-zero failure, and the number differs by program (`ls` gives 2).
+- Day 2: absolute path must start with `/` (wrote `etc/host`); `/var/log` not `/var/logs` (wrote it 3 times); typed `<name>` placeholders literally; `head`/`tail` need a file, not a directory; `/proc` is a virtual directory, not a command; `/proc/meminfo` is RAM, not disk; exact command typing (`tai` vs `tail`). Troubleshooting flow (config in `/etc`, logs in `/var/log`, newest at the end) needs one more practice round.
 
 ## 3. Learner profile
 
 - Software developer, about 2 years of experience (Flutter, C#/.NET backend, basic Node.js). Beginner in DevOps.
 - Windows 11 + WSL2 Ubuntu (26.04.1 LTS, kernel 6.18.x). 2 hours/day. Target 90 days. Goal: DevOps Engineer job, at least ₹7 LPA in India.
 - AWS budget: strictly ₹1,000/month. Prefer free/local tools (kind/minikube, Docker, Terraform). Never create expensive resources. Every AWS lab needs: charged resources listed, cleanup commands, verification of deletion.
+- Asked (Day 2) that tools not yet taught (e.g. nginx) must not appear in questions before they are explained. Do not repeat this. Prefers fewer, simpler questions per concept.
 - Writes in informal English with typos; understands concepts reasonably but needs prompting to complete every check question. Pasting real terminal output works well.
 
 ## 4. Teaching rules (condensed from MASTER_PROMPT.md)

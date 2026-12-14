@@ -95,6 +95,42 @@ _Updated through Day 1._
 - **What is `/dev/null`?** A black hole that discards anything written to it, used to silence output.
 - **Where do you look when a service fails?** Config in `/etc`, logs in `/var/log` (newest entries at the end).
 
+## 5. Files and directories (Day 3)
+
+| Command | Purpose |
+|---|---|
+| `cd dir`, `cd ..`, `cd ~`, `cd -` | Go to dir / parent / home / previous dir. `.` = current dir |
+| `ls -l` `-a` `-h` `-R` | Long / include hidden (dot files) / human sizes / recursive. `-r` (lowercase) = reverse |
+| `mkdir -p a/b/c` | Create nested dirs, no error if exists (order: parent first) |
+| `touch f` | Create empty file / update timestamp |
+| `cp src dest`, `cp -r dir dest` | Copy file / directory |
+| `mv src dest` | Move; also **rename** (`mv old new`) |
+| `rm f`, `rm -r dir`, `rm -ri`, `rmdir` | Delete file / dir tree / ask each / empty dir only |
+| `echo "x" > f` | Write text into file (overwrites) |
+| `find <where> -name "*.log" -type f` | Search by name (quote pattern); `-type d` for dirs; `-iname` ignore case |
+| `ln target link` / `ln -s target link` | Hard link / soft (symbolic) link |
+| `ls -li`, `readlink` | Show inode numbers / show link target |
+
+- **`ls -l` line:** `-rw-r--r-- 1 owner group size date name` → type (`-` file, `d` dir, `l` link), permissions, link count, owner, group, size, mtime, name.
+- **Wildcards** are expanded by the **shell** before the command runs: `*` any chars, `?` exactly one, `[12]` one of set. Preview with `ls`/`echo` before `rm`.
+- **No Recycle Bin.** `rm -rf` = recursive + force, no prompt, no undo. Look (`ls`) before deleting; never `rm -rf` an unsure path.
+- **Hard link:** another name for the same inode (same data); survives deleting the original; same filesystem only; no directories. **Soft link:** a file storing a path; breaks if target is deleted; can cross filesystems and point to directories. Example: `/bin -> usr/bin`; deployment `current -> releases/v2` for quick rollback.
+- Press **Tab** to auto-complete names and avoid typos.
+
+**Common mistakes (Day 3):**
+- Working in `/mnt/c/...` → "Permission denied". `cd ~` first.
+- `mv dest src` order. Correct: `mv source destination`.
+- `ls -r` vs `ls -R`. `mkdir -p xyz/abc` (parent first).
+- `mkdir` makes directories, `touch` makes files.
+- Unquoted pattern in `find -name`.
+
+**Interview Q&A:**
+- **Hard vs soft link?** Hard = another name for same inode/data. Soft = pointer to a path; breaks if target removed.
+- **Why `rm -r` for directories? Why is `rm -rf` dangerous?** Directory contents must be removed recursively; `-f` suppresses prompts and errors, no undo, causes data loss/downtime.
+- **Who expands `*.log`?** The shell, before the command runs; the command gets the file list.
+- **How to find all `.log` files under `/var`?** `find /var -name "*.log" -type f`.
+- **How to rename a file?** `mv old new`.
+
 ## WSL2 notes
 - WSL2 runs a real Linux kernel (`...microsoft-standard-WSL2`).
 - `/mnt/c/...` is your Windows drive: slow, odd permissions. Practise in `~` (`cd ~`).

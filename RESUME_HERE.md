@@ -19,21 +19,23 @@ If files are not available locally: `git clone <your repo URL>`, open that folde
 | Item | Value |
 |---|---|
 | Start date | 2026-12-03 (this is Day 1). Day 90 = 2027-03-02 |
-| Days completed | **Day 1, Day 2** |
-| Next step | **Day 3: Files and directories** (`ls cp mv rm mkdir touch find`, wildcards, hard vs soft links, `.` and `..`). First 10 minutes: revise weak spots (below) |
+| Days completed | **Day 1, Day 2, Day 3** |
+| Next step | **Day 4: Text tools and pipes** (`cat less head tail grep sort uniq cut wc awk sed`, pipes intro, vim/nano; hands-on: analyse a sample access log). First 10 minutes: revise weak spots (below) |
 | Roadmap status | Approved by learner ("Start Day 1") |
 | Notes written | `DevOps_Interview_Notes/Linux/Linux_Notes.md` (through Day 1) |
 
 **Day 1 covered:** (1) Linux = kernel, system calls; (2) distros, Debian vs Red Hat family, `apt` vs `dnf`, LTS; (3) the shell, command/option/argument, `$PATH`, exit codes `$?`, case sensitivity.
 **Day 1 result:** all 3 concepts passed; interview round about 7/10.
 **Day 2 covered:** (1) one tree from `/`, absolute vs relative paths, top-level directories; (2) `/etc` (config) vs `/var` (logs, data); (3) everything is a file, `/proc`, `/dev/null`. **Result:** all 3 passed after corrections; interview round about 6.5/10.
-**Weak spots to revise (Days 1-2):**
+**Day 3 covered:** (1) navigate and create (`cd`, `ls -lahR`, `mkdir -p`, `touch`); (2) `cp`/`mv`/`rm` and safe deleting; (3) wildcards (shell expands them) and `find`; (4) hard vs soft links, inodes. **Result:** all 4 passed after corrections; interview round about 9/10.
+**Weak spots to revise (Days 1-3):**
 - OS vs kernel wording (said "OS runs at user side"; correct = OS is kernel + tools + shell).
 - Case sensitivity (missed the `Docker` vs `docker` trap; typed `$path` instead of `$PATH`).
 - Run commands on separate lines or with `;` (typed `ls /x echo $?` on one line).
 - `$PATH` directories: Linux dirs are `/usr/bin` etc. `/mnt/c/...` entries are Windows folders added by WSL.
 - Exit codes: `0` success, non-zero failure, and the number differs by program (`ls` gives 2).
 - Day 2: absolute path must start with `/` (wrote `etc/host`); `/var/log` not `/var/logs` (wrote it 3 times); typed `<name>` placeholders literally; `head`/`tail` need a file, not a directory; `/proc` is a virtual directory, not a command; `/proc/meminfo` is RAM, not disk; exact command typing (`tai` vs `tail`). Troubleshooting flow (config in `/etc`, logs in `/var/log`, newest at the end) needs one more practice round.
+- Day 3: starts in `/mnt/c` instead of `~` (Permission denied); `ls -r` vs `ls -R`; `mkdir -p` parent order; `mv source destination` order; check the prompt/directory before creating files. Often skips parts of checks, so ask for outputs and re-ask missing items.
 
 ## 3. Learner profile
 
